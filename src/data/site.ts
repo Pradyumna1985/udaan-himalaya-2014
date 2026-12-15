@@ -1,6 +1,6 @@
 export const MEMBERS = ["Kush", "Bicky", "Sagor", "Tota", "Nantu", "Labh", "Pradyumna"] as const;
 
-export const SONG_NAME = "";
+export const SONG_NAME = "Gaadi Bula Rahein Hain — Kishore Kumar";
 
 export const ROUTE_STOPS = [
   { name: "Kalka", height: 656, chapter: 2 },
