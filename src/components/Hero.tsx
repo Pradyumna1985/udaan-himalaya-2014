@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { photos, photoForChapter } from "@/data/photos";
 
 const heroPhoto = photos.find((photo) => photo.id === "04-sangla-snow-mountain") ?? photoForChapter(4);
+const heroPhotoSrc = `${import.meta.env.BASE_URL}photos/${heroPhoto.file}`;
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -21,7 +22,8 @@ export function Hero() {
   return (
     <section className="hero" ref={heroRef} aria-labelledby="hero-title">
       <MountainFallback />
-      {!failed && <motion.img className={`hero-photo${loaded ? " is-loaded" : ""}`} style={{ y: reduced ? 0 : y }} src={`${import.meta.env.BASE_URL}photos/${heroPhoto.file}`} alt={heroPhoto.alt} fetchPriority="high" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} />}
+      {!failed && <div className="hero-photo-backdrop" style={{ backgroundImage: `url("${heroPhotoSrc}")` }} aria-hidden="true" />}
+      {!failed && <motion.img className={`hero-photo${loaded ? " is-loaded" : ""}`} style={{ y: reduced ? 0 : y }} src={heroPhotoSrc} alt={heroPhoto.alt} fetchPriority="high" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} />}
       <div className="hero-wash" />
       <div className="hero-content">
         <p className="hero-date">A travel journal · November 2014</p>
