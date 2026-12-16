@@ -24,7 +24,7 @@ export function PhotoSurface({ photo, className, fit = "cover", eager = false }:
   const [failed, setFailed] = useState(false);
 
   return (
-    <span className={cn("photo-surface", className)} style={{ "--photo-ratio": `${photo.width} / ${photo.height}` } as CSSProperties}>
+    <span className={cn("photo-surface", className)} style={{ "--photo-ratio": `${photo.width} / ${photo.height}`, "--photo-background": `url("${import.meta.env.BASE_URL}photos/${photo.file}")` } as CSSProperties}>
       {!loaded && (
         <span className="photo-placeholder" aria-hidden="true">
           <Mountain size={35} strokeWidth={1.1} />

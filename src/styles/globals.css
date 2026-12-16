@@ -257,6 +257,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .hero-mountain { z-index: -4; }
   .hero-photo-backdrop { display: block; position: absolute; inset: -1.25rem; z-index: -3; background-position: center; background-size: cover; background-repeat: no-repeat; filter: blur(18px) brightness(.58) saturate(.82); transform: scale(1.04); }
   .hero-photo { object-fit: contain; object-position: center 42%; }
+  .chapter-layout-cover .photo-surface::before { content: ""; position: absolute; inset: -1.25rem; z-index: 0; background: var(--photo-background) center / cover no-repeat; filter: blur(18px) brightness(.58) saturate(.82); transform: scale(1.04); }
+  .chapter-layout-cover .photo-image { position: relative; z-index: 1; object-fit: contain !important; }
+  .chapter-layout-cover .photo-surface::after { z-index: 2; }
   .food-grid { grid-template-columns: 1fr; gap: .35rem; }
   .chapter-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .route-chart-scroll .route-svg { width: 640px; max-width: none; }
