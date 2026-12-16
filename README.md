@@ -1,17 +1,41 @@
-# Udaan · Himachal Pradesh · November 2014
+# Udaan · Himachal 2014
 
-A static photo and story journal built with React 18, TypeScript, Vite, Tailwind CSS, and shadcn-style Radix UI components. It uses `HashRouter`, so the three pages work on GitHub Pages without server rewrites.
+> Seven friends. One November. A journey into the Himalayas.
 
-Use Node.js 22.18 or newer for Vite's native TypeScript config loader.
+A nostalgic, mobile-friendly travel journal following seven friends from Howrah through Kalka, Shimla, and the mountains of Himachal Pradesh in November 2014.
 
-## Run it locally
+[**Visit the live journal →**](https://pradyumna1985.github.io/udaan-himalaya-2014/)
+
+![The Udaan group in the Himalayas near Sangla](public/photos/04-sangla-snow-mountain.jpg)
+
+## Explore the journey
+
+- **Nine story chapters** with photographs, captions, and memories from the road.
+- **Interactive elevation profile** with tappable stops from Kalka to Chitkul and back.
+- **Chapter-filtered photo gallery** with an enlarged viewer and touch-friendly navigation.
+- **Responsive layouts** for desktop, tablet, and mobile screens.
+- **Light and dark themes**, with motion settings that respect reduced-motion preferences.
+- **A song from the journey:** “Gaadi Bula Rahein Hain” by Kishore Kumar.
+
+## Built with
+
+React 18 · TypeScript · Vite · Tailwind CSS · Radix UI · Framer Motion
+
+## Run locally
+
+Use Node.js 22.18 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Vite prints the local address after the dev server starts.
+Vite prints the local address to open in your browser. In Windows PowerShell, if the `npm` command is blocked by script policy, use:
+
+```powershell
+npm.cmd install
+npm.cmd run dev
+```
 
 ## Build and preview
 
@@ -20,72 +44,15 @@ npm run build
 npm run preview
 ```
 
-## Deploy to GitHub Pages
+## Update the story and photos
 
-1. Push this project to the repository's `main` branch.
-2. In the repository, open **Settings → Pages** and set the build source to **GitHub Actions**.
-3. The included workflow installs the dependencies, builds the site with the repository name as its Vite base path, and deploys the `dist` folder. It runs on each push to `main` or from **Actions → Deploy to GitHub Pages → Run workflow**.
+- Edit the group names and song title in [`src/data/site.ts`](src/data/site.ts).
+- Edit the chapter text, food notes, song passage, and closing line in [`src/data/story.ts`](src/data/story.ts).
+- Update photo filenames, captions, descriptions, chapter assignments, and dimensions in [`src/data/photos.ts`](src/data/photos.ts).
+- Place the matching web-ready `.jpg` files in [`public/photos/`](public/photos/). Keep each filename in `photos.ts` matched exactly to its file. The current photo set is sized for web display and has a visible watermark.
 
-After setting the repository's remote, the deploy push is:
+When adding or replacing a photo, keep its actual pixel width and height in `photos.ts`, and write descriptive alt text for accessibility.
 
-```bash
-git add .
-git commit -m "Build Udaan travel journal"
-git push origin main
-```
+## Publish with GitHub Pages
 
-To build locally for a repository named `your-repository`, set the base path before building:
-
-```bash
-# macOS / Linux
-VITE_BASE_PATH=/your-repository/ npm run build
-
-# Windows PowerShell
-$env:VITE_BASE_PATH = "/your-repository/"; npm run build
-```
-
-For a custom domain or a site hosted at the root of a domain, use `/` as `VITE_BASE_PATH`.
-
-## Add the group's photographs
-
-1. Copy the photographs into `public/photos/`.
-2. Use the suggested filename shown on each empty frame, for example `01-kalka-mail.jpg` or `05-chitkul-lunch.jpg`.
-3. Replace, reorder, or add entries in `src/data/photos.ts`. Keep each file name, chapter number, caption, and descriptive alt text together in that file.
-4. For each photo, set its real pixel `width` and `height` in the data entry. This reserves the right space while the image loads.
-
-Recommended image size: **2000 px on the long edge**, saved as WebP or JPEG, ideally **under 400 KB each**. The supplied catalog contains three suggested photo slots per chapter. Until a matching file is present, the site shows a tinted frame with its caption and `Add photo: <filename>` instead of a broken image.
-
-The home hero uses `04-sangla-snow-mountain.jpg` when it exists; otherwise, it falls back to the layered SVG ridgeline. No stock photos are bundled, so every displayed image can be replaced by the group's originals.
-
-## Project map
-
-```text
-.
-├── .github/workflows/deploy.yml
-├── public/photos/
-├── src/
-│   ├── components/
-│   │   ├── ui/                    # Button, Dialog, Tabs, ToggleGroup, Tooltip
-│   │   ├── ChapterSection.tsx
-│   │   ├── ElevationProfile.tsx
-│   │   ├── Hero.tsx
-│   │   ├── Lightbox.tsx
-│   │   ├── MasonryGrid.tsx
-│   │   ├── NameTags.tsx
-│   │   ├── PageChrome.tsx
-│   │   ├── PhotoSurface.tsx
-│   │   ├── RouteBar.tsx
-│   │   └── ThemeToggle.tsx
-│   ├── data/                      # site, story, and photo catalog
-│   ├── lib/
-│   ├── pages/                     # landing, story, gallery (lazy loaded)
-│   ├── styles/globals.css
-│   └── main.tsx
-├── index.html
-├── package.json
-├── package-lock.json
-├── tailwind.config.ts
-└── vite.config.ts
-```
-
-The seven members and `SONG_NAME` live in `src/data/site.ts`. The complete chapter text, meal notes, song passage, and closing line live in `src/data/story.ts`. Set `SONG_NAME` in `src/data/site.ts` when you are ready to name the song; the page currently shows **add the song's name**.
+The included GitHub Actions workflow builds and deploys the site whenever changes are pushed to `main`. For the first deployment, set the repository’s Pages source to **GitHub Actions** under **Settings → Pages**.
