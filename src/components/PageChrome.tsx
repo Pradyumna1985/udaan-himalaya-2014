@@ -22,7 +22,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link to="/" className="brand-mark" aria-label="Udaan home">Udaan<span> · </span>2014</Link>
+        <Link to="/" className="brand-mark" aria-label="Udaan home">Udaan<span className="brand-dot"> · </span><span className="brand-year">2014</span></Link>
         <nav className="header-links" aria-label="Main navigation">
           <NavLink to="/" end className="header-link">Home</NavLink>
           <NavLink to="/story" className="header-link">The story</NavLink>
